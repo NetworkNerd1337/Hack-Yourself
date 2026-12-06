@@ -1,6 +1,6 @@
-# Lab 03 — Cross-site scripting
+# Lab 03: Cross-site scripting
 
-The review box runs your JavaScript — in every other
+The review box runs your JavaScript, in every other
 visitor's browser.
 
 ## Goal
@@ -12,7 +12,7 @@ shop treat it as text.
 
 A product page is HTML. The shop builds that page by
 gluing the product, the reviews, and the markup
-together into one string — and, like the SQL in Lab 02,
+together into one string: and, like the SQL in Lab 02,
 it cannot tell which part is the page and which part is
 your words.
 
@@ -24,14 +24,14 @@ So when you write a review that says this:
 
 the page contains a real `<script>` tag, and every
 visitor who opens that product page runs your
-JavaScript in their browser — with their session, their
+JavaScript in their browser, with their session, their
 cookies, and their login. That is stored cross-site
 scripting: stored, because the payload sits in the
 database and fires for everyone who loads the page.
 
 What can the script do? Anything the visitor can do:
-read the page, make requests as them, and — before Lab
-05 — read their session cookie straight out of the
+read the page, make requests as them, and, before Lab
+05, read their session cookie straight out of the
 browser. An alert box is the harmless demo. The real
 version steals the session and hands it to the
 attacker.
@@ -65,7 +65,7 @@ Now open the product page and look at what came back:
 curl -s http://127.0.0.1:8000/products/1 | grep -o '<script>alert("pwned")</script>'
 ```
 
-There it is — a live script tag, served by the shop,
+There it is: a live script tag, served by the shop,
 waiting for the next visitor. Open
 http://127.0.0.1:8000/products/1 in a browser and the
 alert fires.
@@ -79,17 +79,17 @@ Open `vulnmart/app.py` and find `product_page`. Put
 the escaping back on the review body:
 
 ```python
-f' — {r["rating"]}/5<br>{escape_html(r["body"])}</li>'
+f', {r["rating"]}/5<br>{escape_html(r["body"])}</li>'
 ```
 
 `escape_html` turns `<` into `&lt;` and `>` into
 `&gt;`, so the browser shows the text instead of
 running it. The review still reads the same to a human
-— it just is not code any more.
+it just is not code any more.
 
 The rule: **escape everything the user wrote, every
 time it goes into a page. The place to do it is where
-the page is built, not where the input arrives** —
+the page is built, not where the input arrives**,
 input is stored once and shown in many places, and
 escaping at the door means every one of those places
 is covered.
@@ -117,5 +117,5 @@ escaped text is visible instead. If you get stuck,
 - The fix is output encoding: escape at the place the
   page is built, every time.
 - An alert box is the demo. The real payload steals
-  the session — which is why Lab 05's cookie flags
+  the session, which is why Lab 05's cookie flags
   matter, and why they are a second layer, not a fix.

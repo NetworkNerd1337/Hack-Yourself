@@ -3,7 +3,7 @@
 
 A normal review still renders. The script review is
 stored, but the product page contains no raw script
-tag — the escaped text is visible instead.
+tag, the escaped text is visible instead.
 
 Run from the repo root:
 
@@ -36,7 +36,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     store = Store(":memory:")

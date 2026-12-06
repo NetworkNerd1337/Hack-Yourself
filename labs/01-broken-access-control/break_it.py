@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Break the shop the way Lab 01 describes: the admin
 page stops checking the role, and the order page stops
-checking that the order belongs to the caller — so any
+checking that the order belongs to the caller, so any
 logged-in user can read any order, and anyone at all can
 open the admin page.
 

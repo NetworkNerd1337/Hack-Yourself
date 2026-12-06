@@ -6,7 +6,7 @@ Two things to know before reading this file:
    purpose and labelled as weak. The classic login-bypass
    payload only works when the password check happens inside
    the SQL query, and that only works when the hash is one the
-   attacker can compute — unsalted SHA-256. A real shop must
+   attacker can compute, unsalted SHA-256. A real shop must
    use a salted slow hash (bcrypt, argon2, or PBKDF2) and must
    never check a password inside SQL. Lab 02 fixes the
    injection; the storage weakness stays visible on purpose,
@@ -27,7 +27,7 @@ import secrets
 def hash_password(password: str) -> str:
     """Hash a password the way this demo store does.
 
-    Unsalted SHA-256. Weak on purpose — see the module
+    Unsalted SHA-256. Weak on purpose, see the module
     docstring. The labs need a hash the SQL query itself
     can compute, so the injection in Lab 02 is real.
     """

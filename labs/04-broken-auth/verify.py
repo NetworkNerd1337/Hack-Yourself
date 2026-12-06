@@ -39,7 +39,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     def fresh_app(**kwargs):
@@ -80,14 +80,14 @@ def main() -> int:
         assert resp.status_code == 401, f"bad login returned {resp.status_code}"
     resp = bob.post("/login", data={"username": "bob", "password": "bob-demo"})
     check(
-        "five bad logins lock the account — the sixth is refused",
+        "five bad logins lock the account, the sixth is refused",
         resp.status_code == 429,
         f"got {resp.status_code}",
     )
 
     resp = alice.get("/me")
     check(
-        "the lockout is per user — Alice still works",
+        "the lockout is per user, Alice still works",
         resp.status_code == 200 and resp.json().get("username") == "alice",
         f"got {resp.status_code}",
     )

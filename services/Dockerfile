@@ -1,4 +1,4 @@
-# VulnMart services. One image, one command — the shop.
+# VulnMart services. One image, one command, the shop.
 # The store is a SQLite file the app reads on start,
 # seeded from data/seed.json.
 FROM python:3.13-slim

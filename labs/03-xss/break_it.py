@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Break the shop the way Lab 03 describes: the product
-page stops escaping review bodies — so a review that
+page stops escaping review bodies, so a review that
 says `<script>alert("pwned")</script>` is served as a
 live script tag to every visitor who opens the page.
 
@@ -22,9 +22,9 @@ REPLACEMENTS = [
     (
         "review-escape",
         "vulnmart/app.py",
-        """            f' — {r["rating"]}/5<br>{escape_html(r["body"])}</li>'
+        """            f', {r["rating"]}/5<br>{escape_html(r["body"])}</li>'
 """,
-        """            f' — {r["rating"]}/5<br>{r["body"]}</li>'
+        """            f', {r["rating"]}/5<br>{r["body"]}</li>'
 """,
     ),
 ]

@@ -1,6 +1,6 @@
-# Lab 05 — Sensitive data exposure
+# Lab 05: Sensitive data exposure
 
-The API returns everyone's data — including yours,
+The API returns everyone's data, including yours,
 including the secrets.
 
 ## Goal
@@ -17,14 +17,14 @@ Three places in the shop leak data nobody asked for:
    the payment token. The page that shows your name
    only needs your name. Everything else is a secret
    the shop just handed to anyone who can read the
-   response — including an attacker who stole a session
+   response, including an attacker who stole a session
    in Lab 04, and a script injected in Lab 03.
 2. **The login response** includes the password hash.
    The login only needs to say "you are in, and here is
    your session." The hash is never needed by the
    caller, so it should never leave the server.
 3. **The session cookie** is set with no flags. Without
-   HttpOnly, any JavaScript on the page can read it —
+   HttpOnly, any JavaScript on the page can read it,
    including a script injected through the XSS hole in
    Lab 03. Without SameSite, another site can make your
    browser send it along with a forged request.
@@ -68,7 +68,7 @@ curl -s -D - -o /dev/null -X POST http://127.0.0.1:8000/login \
   -d 'username=alice&password=alice-demo' | grep -i set-cookie
 ```
 
-`session=...; Path=/` — no HttpOnly, no SameSite. Any
+`session=...; Path=/`, no HttpOnly, no SameSite. Any
 script on the page can read it.
 
 > These payloads are for VulnMart on your own laptop
@@ -76,7 +76,7 @@ script on the page can read it.
 
 ## Fix it
 
-Open `vulnmart/app.py`. First, `/me` — return only
+Open `vulnmart/app.py`. First, `/me`, return only
 the public fields:
 
 ```python
@@ -89,7 +89,7 @@ return {
 }
 ```
 
-Second, the login response — leave the hash out:
+Second, the login response, leave the hash out:
 
 ```python
 response = JSONResponse(
@@ -101,7 +101,7 @@ response = JSONResponse(
 )
 ```
 
-Third, the cookie — set the flags:
+Third, the cookie, set the flags:
 
 ```python
 response.set_cookie(
@@ -120,7 +120,7 @@ along with a forged request. There is deliberately no
 Secure flag here: the lab runs on plain HTTP, and a
 Secure cookie is never sent back over HTTP, so the shop
 would stop working in a browser. On a real deployment
-behind HTTPS, add `secure=True` — that is the flag that
+behind HTTPS, add `secure=True`; that is the flag that
 keeps the cookie off the wire in plaintext.
 
 The rule: **return only what the caller needs, and
@@ -143,7 +143,7 @@ fix for you.
 
 - Sensitive data exposure is quiet: the shop works,
   it just tells everyone too much.
-- The fix is a field list, not a filter — decide what
+- The fix is a field list, not a filter, decide what
   the caller needs and return exactly that.
 - Cookie flags are a second layer: HttpOnly stops
   scripts reading the cookie, SameSite stops other

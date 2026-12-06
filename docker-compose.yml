@@ -1,9 +1,9 @@
-# Hack Yourself — one Docker Compose stack for the whole series.
+# Hack Yourself, one Docker Compose stack for the whole series.
 #
 # VulnMart, the deliberately vulnerable shop. One service:
 # the shop itself, on port 8000. Every port is published
 # on 127.0.0.1 only. Nothing in this stack is reachable
-# from the rest of the network — and that is the point.
+# from the rest of the network, and that is the point.
 # The attacks in these labs are for this shop, on your
 # own laptop, only. Never point them at a real site.
 #

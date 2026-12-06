@@ -1,4 +1,4 @@
-"""VulnMart — a deliberately vulnerable online store."""
+"""VulnMart, a deliberately vulnerable online store."""
 
 from vulnmart.app import app, create_app
 

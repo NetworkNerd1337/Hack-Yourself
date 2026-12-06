@@ -1,4 +1,4 @@
-# Lab 02 — Injection
+# Lab 02: Injection
 
 The search box runs your SQL, and the login runs it too.
 
@@ -12,7 +12,7 @@ then make the database treat it as data.
 Every time the shop asks the database a question, it
 builds a sentence: "find the products whose name looks
 like this." The question and the search words travel in
-the same sentence — and the database cannot tell which
+the same sentence, and the database cannot tell which
 part is the question and which part is your words.
 
 So when you search for this:
@@ -48,7 +48,7 @@ SELECT ... FROM users WHERE username = '' OR '1'='1' --' AND password_hash = '..
 
 Everything after `--` is a comment, so the password
 check never runs. The database returns the first user
-it finds, and the shop logs you in as them — without
+it finds, and the shop logs you in as them, without
 knowing any password.
 
 Both holes live in `vulnmart/app.py`, in `search` and
@@ -71,7 +71,7 @@ Prove it on the live stack. The search first:
 curl -s "http://127.0.0.1:8000/search?q=%27%20OR%20%271%27=%271" | python3 -c "import json,sys; print(len(json.load(sys.stdin)['results']), 'products')"
 ```
 
-Eight products — the whole catalogue, for a search that
+Eight products, the whole catalogue, for a search that
 should match nothing. Now the login:
 
 ```bash
@@ -111,7 +111,7 @@ rows = store.query(
 
 The `?` is a placeholder. The database receives the
 query and the values separately, so the values can
-never change the meaning of the query — a quote in the
+never change the meaning of the query; a quote in the
 input is just a quote in a string. That is the whole
 fix, and it is the only fix that works: escaping,
 blocklists, and "sanitizing" the input all have holes.
@@ -138,7 +138,7 @@ the fix for you.
 - SQL injection is input changing the meaning of a
   query, because the query and the input travel as one
   string.
-- The fix is parameterized queries — the query and the
+- The fix is parameterized queries; the query and the
   values travel separately.
 - The same hole in a login is worse than in a search:
   it hands you someone else's account.
@@ -146,7 +146,7 @@ the fix for you.
 ## A note on the demo passwords
 
 The shop stores passwords as unsalted SHA-256 so the
-login query can be written the way this lab needs it —
+login query can be written the way this lab needs it,
 the bypass only works when the password check happens
 inside the SQL, and that needs a hash the attacker can
 compute. That storage is itself weak, and a real shop

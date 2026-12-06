@@ -1,4 +1,4 @@
-# Lab 06 — Misconfiguration and known vulns
+# Lab 06: Misconfiguration and known vulns
 
 The debug endpoint left on, and a component that runs
 whatever it is handed.
@@ -17,7 +17,7 @@ a bug in the login or the search:
    the shop's configuration: the database path, the
    session timeout, and every user's payment token.
    Debug pages are useful while you build the shop and
-   dangerous the moment it is reachable — and this one
+   dangerous the moment it is reachable, and this one
    is reachable by anyone, with no login at all. It got
    left on. That is a security misconfiguration: the
    shop is running with a setting that was never meant
@@ -28,7 +28,7 @@ a bug in the login or the search:
    from a visitor is running the visitor's code: a
    pickle payload is not data, it is a program, and the
    shop executes it. In a real shop this hole is usually
-   an outdated library with a published CVE — a
+   an outdated library with a published CVE; a
    component with a known vulnerability that nobody
    upgraded. Here the same shape is a hand-rolled unsafe
    deserializer, because the lesson is the same either
@@ -56,7 +56,7 @@ curl -s http://127.0.0.1:8000/debug | python3 -m json.tool | head -20
 ```
 
 Payment tokens, in the open. Now the cart. Build a
-payload — a pickle that creates a marker file, so you
+payload, a pickle that creates a marker file, so you
 can see it run without harming anything:
 
 ```bash
@@ -96,7 +96,7 @@ curl -s -b "cart=$PAYLOAD" http://127.0.0.1:8000/cart
 ls -l /tmp/pwned
 ```
 
-The cart answers 200 — and `/tmp/pwned` exists. The
+The cart answers 200, and `/tmp/pwned` exists. The
 shop ran your code. (Clean it up: `rm /tmp/pwned`.)
 
 > These payloads are for VulnMart on your own laptop
@@ -112,10 +112,10 @@ DEBUG = False
 
 With the flag off, `/debug` answers 404 to everyone.
 Debug endpoints belong behind a flag that is off
-outside development — and behind authentication even
+outside development, and behind authentication even
 when it is on.
 
-Second, the cart handler — parse JSON, never unpickle:
+Second, the cart handler, parse JSON, never unpickle:
 
 ```python
 try:
@@ -132,7 +132,7 @@ In a real shop, the second half of this fix is a
 habit, not a line of code: check your dependencies.
 An outdated library with a published CVE is the same
 hole with a version number on it, and the fix is the
-same shape — upgrade the component, or remove it.
+same shape, upgrade the component, or remove it.
 `pip-audit` will list the known vulnerabilities in
 your installed packages; the wiki's Going Deeper page
 shows how.
@@ -161,5 +161,5 @@ the fix for you.
 - Unpickling user input is remote code execution. The
   format matters: JSON is data, pickle is code.
 - The real-world version of the second hole is an
-  outdated library with a known CVE — same shape,
+  outdated library with a known CVE, same shape,
   same fix: upgrade or remove.

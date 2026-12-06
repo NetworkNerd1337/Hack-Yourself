@@ -1,4 +1,4 @@
-# Lab 01 — Broken access control
+# Lab 01: Broken access control
 
 The admin page has no check, and any order belongs to
 whoever asks for it.
@@ -12,14 +12,14 @@ shows you something, then put the checks back.
 
 Authentication answers "who are you?" Authorization
 answers "are you allowed to do this?" This lab is about
-the second question — and the shop's answer is that it
+the second question, and the shop's answer is that it
 never asks it.
 
 Two checks are missing:
 
 1. **The admin page** (`GET /admin`) lists every user in
    the shop. It should answer only to an admin. It
-   answers to anyone — including a visitor who never
+   answers to anyone, including a visitor who never
    logged in at all.
 2. **The order page** (`GET /orders/{id}`) shows an
    order. It should answer only to the customer who
@@ -27,7 +27,7 @@ Two checks are missing:
    logged-in user, for any order.
 
 The first is missing authorization. The second is an
-**insecure direct object reference** — an IDOR: the
+**insecure direct object reference**; an IDOR: the
 order id in the URL is the only thing standing between
 you and someone else's order, and the shop never checks
 that the id is yours. IDORs are one of the most common
@@ -56,7 +56,7 @@ curl -s http://127.0.0.1:8000/admin | head -5
 ```
 
 You see the user list. Now log in as Alice and ask for
-Bob's order — order 3 is his:
+Bob's order, order 3 is his:
 
 ```bash
 curl -s -c cookies.txt -X POST http://127.0.0.1:8000/login \
@@ -96,7 +96,7 @@ if user["role"] != "admin" and owner["username"] != user["username"]:
 
 The rule: **every endpoint that shows something
 belonging to someone must check that the caller is
-that someone — or an admin.** Restart the API and try
+that someone, or an admin.** Restart the API and try
 again: the admin page answers 403 to Alice and 200 to
 Carol, and order 3 answers 403 to Alice and 200 to Bob.
 
@@ -121,5 +121,5 @@ applies the fix for you.
 - An IDOR is an endpoint that trusts an id in the URL
   without checking it belongs to the caller.
 - The fix is a check on every endpoint that serves
-  something owned by someone — not just the ones that
+  something owned by someone; not just the ones that
   feel sensitive.

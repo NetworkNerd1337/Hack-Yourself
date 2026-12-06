@@ -1,4 +1,4 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 Get the shop running, and learn the ground rules.
 
@@ -49,8 +49,8 @@ python3 -m venv .venv
 
 ## Prove it works
 
-List the products — you should see eight. Log in as
-Alice — you should see her record, and only her public
+List the products, you should see eight. Log in as
+Alice, you should see her record, and only her public
 fields:
 
 ```bash
@@ -77,4 +77,4 @@ order 3.
 python labs/00-setup/verify.py
 ```
 
-Next: [Lab 01 — Broken access control](Lab-01-Broken-Access-Control)
+Next: [Lab 01: Broken access control](Lab-01-Broken-Access-Control)

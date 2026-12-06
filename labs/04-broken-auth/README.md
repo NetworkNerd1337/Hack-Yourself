@@ -1,4 +1,4 @@
-# Lab 04 — Broken authentication
+# Lab 04: Broken authentication
 
 No lockout, sessions that never die, and any password
 you like.
@@ -6,7 +6,7 @@ you like.
 ## Goal
 
 Prove that the shop lets you guess forever, keeps you
-logged in forever, and accepts "123" as a password —
+logged in forever, and accepts "123" as a password,
 then fix all three.
 
 ## The concept, in plain language
@@ -16,12 +16,12 @@ this login are broken:
 
 1. **No lockout.** A wrong password costs nothing, so
    you can guess as fast as the shop answers. Five
-   wrong guesses, fifty, five thousand — the shop never
+   wrong guesses, fifty, five thousand; the shop never
    notices. That is a brute-force attack, and it works
    against every account with a guessable password.
 2. **Sessions never expire.** The session token the
-   shop hands you at login works forever. Steal one —
-   from a shared computer, a log file, an old browser —
+   shop hands you at login works forever. Steal one,
+   from a shared computer, a log file, an old browser,
    and it still opens the account next year. A session
    should die on its own, so a stolen one has a short
    life.
@@ -57,7 +57,7 @@ done
 echo
 ```
 
-Five 401s — and the sixth try, with the right
+Five 401s, and the sixth try, with the right
 password, still works:
 
 ```bash
@@ -75,7 +75,7 @@ curl -s -b cookies.txt -X POST http://127.0.0.1:8000/account/password \
   -d 'new_password=123'
 ```
 
-Accepted. Bob's password is now "123" — change it
+Accepted. Bob's password is now "123", change it
 back before you move on:
 
 ```bash
@@ -94,7 +94,7 @@ top of `login`:
 ```python
 locked_until = app.state.lockouts.get(username, 0)
 if locked_until > time.time():
-    return _error(429, "locked_out", "Too many failed logins — try again later")
+    return _error(429, "locked_out", "Too many failed logins, try again later")
 ```
 
 Five failed logins lock the account for five minutes.
@@ -122,7 +122,7 @@ if not ok:
 
 Twelve characters or more, with upper-case, lower-case,
 and a digit. The rule: **authentication must cost the
-attacker something — guesses, time, and a password
+attacker something: guesses, time, and a password
 worth guessing.**
 
 ## Check your work
@@ -148,7 +148,7 @@ for you.
 - A session token must expire. A token that never dies
   is a key that never stops working.
 - A password policy is the first line of defence, and
-  it belongs on the server — the browser will happily
+  it belongs on the server; the browser will happily
   send "123" if nothing stops it.
 
 ## A note on the demo passwords
@@ -162,5 +162,5 @@ Lab 02 needs a hash the SQL can compute. A real shop
 stores passwords with a salted slow hash (bcrypt,
 argon2, or PBKDF2) and never lets a demo password near
 a real account. The storage is the one weakness in this
-series that no lab fixes — the wiki's Going Deeper page
+series that no lab fixes; the wiki's Going Deeper page
 covers what proper storage looks like.

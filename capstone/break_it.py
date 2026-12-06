@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Break the shop the way the capstone describes: five
 bugs, one from each of the first five labs, planted in
-different corners of the code — the admin page stops
+different corners of the code, the admin page stops
 checking the role, the search builds SQL by gluing
 strings, the product page stops escaping reviews, the
 login stops locking out brute force, and /me returns
@@ -52,9 +52,9 @@ REPLACEMENTS = [
     (
         "review-escape",
         "vulnmart/app.py",
-        """            f' — {r["rating"]}/5<br>{escape_html(r["body"])}</li>'
+        """            f', {r["rating"]}/5<br>{escape_html(r["body"])}</li>'
 """,
-        """            f' — {r["rating"]}/5<br>{r["body"]}</li>'
+        """            f', {r["rating"]}/5<br>{r["body"]}</li>'
 """,
     ),
     (
@@ -62,7 +62,7 @@ REPLACEMENTS = [
         "vulnmart/app.py",
         """        locked_until = app.state.lockouts.get(username, 0)
         if locked_until > time.time():
-            return _error(429, "locked_out", "Too many failed logins — try again later")
+            return _error(429, "locked_out", "Too many failed logins, try again later")
 """,
         """        # No lockout: failed logins are never counted, so brute force is free.
 """,

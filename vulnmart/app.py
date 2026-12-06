@@ -1,4 +1,4 @@
-"""VulnMart — a deliberately vulnerable online store.
+"""VulnMart, a deliberately vulnerable online store.
 
 Every route in this file is the real shop. The labs break
 one small piece at a time with break_it.py and put it back
@@ -49,7 +49,7 @@ from vulnmart.store import Store
 
 # Lab 06: the debug endpoint only answers when this is True.
 # It is False in the correct code. The lab breaks it by
-# flipping this flag — and the fix flips it back.
+# flipping this flag, and the fix flips it back.
 DEBUG = False
 
 SESSION_TTL_SECONDS = 1800
@@ -120,7 +120,7 @@ def create_app(
         products = store.list_products()
         rows = "".join(
             f'<li><a href="/products/{p["id"]}">{escape_html(p["name"])}</a>'
-            f' — ${p["price_cents"] / 100:.2f}</li>'
+            f', ${p["price_cents"] / 100:.2f}</li>'
             for p in products
         )
         return (
@@ -129,8 +129,8 @@ def create_app(
             " your own laptop, for learning only.</p>"
             f"<ul>{rows}</ul>"
             '<p><a href="/search?q=lamp">Search for "lamp"</a></p>'
-            "<p>Log in with the demo accounts — alice, bob, or"
-            " carol (the admin) — and the demo passwords from"
+            "<p>Log in with the demo accounts, alice, bob, or"
+            " carol (the admin), and the demo passwords from"
             " Lab 00.</p>"
         )
 
@@ -146,14 +146,14 @@ def create_app(
         reviews = store.list_reviews(product_id)
         review_html = "".join(
             f'<li><strong>{escape_html(r["username"])}</strong>'
-            f' — {r["rating"]}/5<br>{escape_html(r["body"])}</li>'
+            f', {r["rating"]}/5<br>{escape_html(r["body"])}</li>'
             for r in reviews
         )
         return (
             f"<h1>{escape_html(product['name'])}</h1>"
             f"<p>{escape_html(product['description'])}</p>"
             f"<p>Price: ${product['price_cents'] / 100:.2f}"
-            f" — Stock: {product['stock']}</p>"
+            f", Stock: {product['stock']}</p>"
             "<h2>Reviews</h2>"
             f"<ul>{review_html}</ul>"
             "<h2>Write a review</h2>"
@@ -177,7 +177,7 @@ def create_app(
     def login(request: Request, username: str = Form(...), password: str = Form(...)):
         locked_until = app.state.lockouts.get(username, 0)
         if locked_until > time.time():
-            return _error(429, "locked_out", "Too many failed logins — try again later")
+            return _error(429, "locked_out", "Too many failed logins, try again later")
         rows = store.query(
             "SELECT id, username, role FROM users"
             " WHERE username = ? AND password_hash = ?",
@@ -206,7 +206,7 @@ def create_app(
         # Secure flag here: the lab runs on plain HTTP, and a
         # Secure cookie is never sent back over HTTP, so the
         # shop would stop working in a browser. On a real
-        # deployment behind HTTPS, add secure=True — Lab 05
+        # deployment behind HTTPS, add secure=True, Lab 05
         # explains why.
         response.set_cookie(
             "session",
@@ -249,7 +249,7 @@ def create_app(
             return _error(403, "forbidden", "Admins only")
         users = store.query("SELECT username, role FROM users ORDER BY id")
         lines = "".join(
-            f'<li>{escape_html(u["username"])} — {escape_html(u["role"])}</li>'
+            f'<li>{escape_html(u["username"])}, {escape_html(u["role"])}</li>'
             for u in users
         )
         return (

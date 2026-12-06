@@ -11,17 +11,17 @@ docker compose logs web | tail -20
 
 If the port is taken, something else is already on
 8000. Stop it, or change the published port in
-`docker-compose.yml` — but keep it on 127.0.0.1.
+`docker-compose.yml`, but keep it on 127.0.0.1.
 
 ## The health endpoint never answers
 
-Wait longer — then check the logs. The shop starts
+Wait longer, then check the logs. The shop starts
 fast; if it does not answer after a minute, the
 container is failing to start, and the logs say why.
 
 ## Login works with curl but not in the browser
 
-The session cookie is HttpOnly, which is correct — but
+The session cookie is HttpOnly, which is correct, but
 if you changed the cookie flags while working on Lab
 05, check you did not add `secure=True` while the shop
 runs on plain HTTP. A Secure cookie is never sent back
@@ -31,7 +31,7 @@ explains why the flag is off here.
 ## I locked myself out
 
 Five failed logins lock an account for five minutes.
-Wait it out, or restart the shop — sessions and
+Wait it out, or restart the shop, sessions and
 lockouts live in memory, so a restart clears them.
 
 ## I changed a password and forgot it
@@ -49,7 +49,7 @@ docker compose up -d
 
 The verify scripts build their own in-memory store,
 so they never touch your live database. If one fails,
-read the `[FAIL]` line — it names the check and what
+read the `[FAIL]` line; it names the check and what
 it got. Run the lab's `fix_it.py` and try again.
 
 ## I broke the shop code and cannot fix it

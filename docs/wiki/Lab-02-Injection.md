@@ -1,11 +1,11 @@
-# Lab 02 — Injection
+# Lab 02: Injection
 
 The search box runs your SQL, and the login runs it too.
 
 ## The concept
 
 Every time the shop asks the database a question, it
-builds a sentence — and the question and the search
+builds a sentence, and the question and the search
 words travel in the same sentence. The database cannot
 tell which part is the question and which part is your
 words.
@@ -87,4 +87,4 @@ a salted slow hash (bcrypt, argon2, or PBKDF2). Lab 04
 covers what else is wrong with authentication here.
 Do not copy this storage into a real app.
 
-Next: [Lab 03 — Cross-site scripting](Lab-03-XSS)
+Next: [Lab 03: Cross-site scripting](Lab-03-XSS)

@@ -5,7 +5,7 @@ to.
 Nine checks: the admin page refuses Alice, the
 injection search returns nothing, the bypass login is
 refused, the script review is escaped, the brute force
-locks out, your record leaks nothing — and the shop
+locks out, your record leaks nothing, and the shop
 still searches, logs in, and serves orders.
 
 Run from the repo root:
@@ -39,7 +39,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     store = Store(":memory:")

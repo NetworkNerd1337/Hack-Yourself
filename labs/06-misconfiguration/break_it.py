@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Break the shop the way Lab 06 describes: the debug
 flag is flipped on, so /debug prints the shop's
-configuration to anyone — and the cart handler
+configuration to anyone, and the cart handler
 unpickles the cookie, so whatever a visitor sends runs
 as code.
 

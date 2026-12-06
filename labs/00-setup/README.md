@@ -1,4 +1,4 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 Get the shop running, and learn the ground rules.
 
@@ -11,7 +11,7 @@ whole point of this series:
    VulnMart, the shop in this repo, on your own laptop.
    The attacks are for this shop and nothing else. Never
    point them at a real site, a real shop, or anyone
-   else's system — that is not learning, it is a crime,
+   else's system: that is not learning, it is a crime,
    and it is not what this series teaches.
 2. **Isolated.** The stack binds to 127.0.0.1 only. The
    shop is reachable from your laptop and nowhere else.
@@ -48,7 +48,7 @@ done
 ```
 
 For the verify scripts and the tests, you also need a
-virtualenv — the tests run against the shop code
+virtualenv, the tests run against the shop code
 directly, with no Docker:
 
 ```bash
@@ -72,10 +72,10 @@ curl -s -c cookies.txt -X POST http://127.0.0.1:8000/login \
 curl -s -b cookies.txt http://127.0.0.1:8000/me
 ```
 
-You should see Alice's record — and only her public
+You should see Alice's record, and only her public
 fields. (Lab 05 is about the version of this that
 leaks.) Look at the shop in a browser too:
-http://127.0.0.1:8000/ — the home page lists the
+http://127.0.0.1:8000/, the home page lists the
 products, and each product page shows its reviews.
 
 ## The demo accounts

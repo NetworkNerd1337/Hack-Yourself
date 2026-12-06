@@ -2,7 +2,7 @@
 clients pointed at it, so the tests run with no Docker
 and no network.
 
-Alice and Carol are separate clients — they must not
+Alice and Carol are separate clients, they must not
 share a session cookie.
 """
 

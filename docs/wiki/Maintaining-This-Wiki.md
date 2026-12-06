@@ -13,9 +13,9 @@ pages into the GitHub wiki on every push to main.
   a `Next:` link, and the chain visits every page
   exactly once before returning to Home. The test
   `test_wiki_next_chain_is_closed` in `tests/test_docs.py`
-  checks this — run the tests before you push.
+  checks this, run the tests before you push.
 - **Links are relative.** Link to another wiki page by
-  its file stem, like `[Lab 00 — Setup](Lab-00-Setup)`.
+  its file stem, like `[Lab 00, Setup](Lab-00-Setup)`.
   The test `test_wiki_links_resolve` checks every link.
 - **Keep it plain.** GitHub wikis have no custom CSS.
   Use Markdown headings, lists, and code blocks.
@@ -29,6 +29,13 @@ pages into the GitHub wiki on every push to main.
 3. Add it to [Contents](Contents).
 4. Run `python -m pytest tests/test_docs.py -q` and
    confirm the chain is still closed.
+
+## The sidebar and footer
+
+`_Sidebar.md` is the navigation shown on every page, and
+`_Footer.md` is the line at the bottom of every page. Neither one
+has a Next link, and neither is part of the Next chain. When you
+add a page, add it to the sidebar too.
 
 ## First run
 

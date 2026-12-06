@@ -1,4 +1,4 @@
-# Lab 04 — Broken authentication
+# Lab 04: Broken authentication
 
 No lockout, sessions that never die, and any password
 you like.
@@ -9,7 +9,7 @@ Three things about this login are broken:
 
 1. **No lockout.** A wrong password costs nothing, so
    you can guess as fast as the shop answers. Five
-   wrong guesses, fifty, five thousand — the shop never
+   wrong guesses, fifty, five thousand; the shop never
    notices. That is a brute-force attack.
 2. **Sessions never expire.** The session token works
    forever. Steal one and it still opens the account
@@ -28,7 +28,7 @@ The login stops checking the lockout, the session
 check stops checking the expiry, and the password
 change stops checking the strength. Prove it: guess
 Bob's password wrong five times and the sixth try with
-the right password still works — and change Bob's
+the right password still works, and change Bob's
 password to "123" (then change it back).
 
 ## Fix it
@@ -39,7 +39,7 @@ Open `vulnmart/app.py`. The lockout, at the top of
 ```python
 locked_until = app.state.lockouts.get(username, 0)
 if locked_until > time.time():
-    return _error(429, "locked_out", "Too many failed logins — try again later")
+    return _error(429, "locked_out", "Too many failed logins, try again later")
 ```
 
 Five failed logins lock the account for five minutes.
@@ -69,7 +69,7 @@ Twelve characters or more, with upper-case, lower-case,
 and a digit.
 
 The rule: **authentication must cost the attacker
-something — guesses, time, and a password worth
+something: guesses, time, and a password worth
 guessing.**
 
 ## Check your work
@@ -85,4 +85,4 @@ is refused while a strong password is accepted. If you
 get stuck, `python labs/04-broken-auth/fix_it.py`
 applies the fix for you.
 
-Next: [Lab 05 — Sensitive data exposure](Lab-05-Sensitive-Data)
+Next: [Lab 05: Sensitive data exposure](Lab-05-Sensitive-Data)

@@ -2,7 +2,7 @@
 """Break the shop the way Lab 05 describes: /me returns
 the whole user row, the login response includes the
 password hash, and the session cookie is set with no
-flags — so the shop hands out secrets nobody asked for,
+flags, so the shop hands out secrets nobody asked for,
 and any script on the page can read the session.
 
 Run from the repo root:

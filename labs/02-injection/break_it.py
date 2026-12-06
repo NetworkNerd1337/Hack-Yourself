@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Break the shop the way Lab 02 describes: the search
 and the login build their SQL by gluing the input into
-the query string — so a search for `' OR '1'='1`
+the query string, so a search for `' OR '1'='1`
 returns every product, and a login as
 `' OR '1'='1' --` logs you in without a password.
 

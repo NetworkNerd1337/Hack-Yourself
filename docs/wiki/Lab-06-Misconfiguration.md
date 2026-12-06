@@ -1,4 +1,4 @@
-# Lab 06 — Misconfiguration and known vulns
+# Lab 06: Misconfiguration and known vulns
 
 The debug endpoint left on, and a component that runs
 whatever it is handed.
@@ -32,7 +32,7 @@ python labs/06-misconfiguration/break_it.py
 The debug flag is flipped on, and the cart handler
 unpickles the cookie. Prove it: open `/debug` with no
 login at all, then send a pickle cart cookie that
-creates a marker file — the shop runs your code.
+creates a marker file; the shop runs your code.
 
 ## Fix it
 
@@ -43,7 +43,7 @@ DEBUG = False
 ```
 
 With the flag off, `/debug` answers 404 to everyone.
-Second, the cart handler — parse JSON, never unpickle:
+Second, the cart handler, parse JSON, never unpickle:
 
 ```python
 try:

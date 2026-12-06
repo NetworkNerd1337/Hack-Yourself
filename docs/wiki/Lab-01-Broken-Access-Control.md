@@ -1,4 +1,4 @@
-# Lab 01 — Broken access control
+# Lab 01: Broken access control
 
 The admin page has no check, and any order belongs to
 whoever asks for it.
@@ -7,14 +7,14 @@ whoever asks for it.
 
 Authentication answers "who are you?" Authorization
 answers "are you allowed to do this?" This lab is about
-the second question — and the shop's answer is that it
+the second question, and the shop's answer is that it
 never asks it.
 
 Two checks are missing:
 
 1. **The admin page** (`GET /admin`) lists every user
    in the shop. It should answer only to an admin. It
-   answers to anyone — including a visitor who never
+   answers to anyone, including a visitor who never
    logged in at all.
 2. **The order page** (`GET /orders/{id}`) shows an
    order. It should answer only to the customer who
@@ -22,7 +22,7 @@ Two checks are missing:
    logged-in user, for any order.
 
 The second is an **insecure direct object reference**
-— an IDOR: the order id in the URL is the only thing
+an IDOR: the order id in the URL is the only thing
 standing between you and someone else's order, and the
 shop never checks that the id is yours.
 
@@ -35,7 +35,7 @@ python labs/01-broken-access-control/break_it.py
 The admin page stops checking the role, and the order
 page stops checking ownership. Prove it: open
 `/admin` with no login at all, then log in as Alice
-and ask for Bob's order — order 3 is his. You see it.
+and ask for Bob's order, order 3 is his. You see it.
 
 ## Fix it
 
@@ -63,7 +63,7 @@ if user["role"] != "admin" and owner["username"] != user["username"]:
 
 The rule: **every endpoint that shows something
 belonging to someone must check that the caller is
-that someone — or an admin.**
+that someone, or an admin.**
 
 ## Check your work
 
@@ -77,4 +77,4 @@ on her own, and Carol can read any order. If you get
 stuck, `python labs/01-broken-access-control/fix_it.py`
 applies the fix for you.
 
-Next: [Lab 02 — Injection](Lab-02-Injection)
+Next: [Lab 02: Injection](Lab-02-Injection)

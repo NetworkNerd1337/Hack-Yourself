@@ -1,6 +1,6 @@
 # The topology
 
-One service, one database, one port — on purpose. The
+One service, one database, one port, on purpose. The
 attacks in this series are all against the one app,
 so the topology is the app.
 
@@ -45,7 +45,7 @@ python3 -m venv .venv
 
 It serves the same app on 127.0.0.1:8000, with its
 database in `data/vulnmart.db`. The verify scripts and
-the tests do not need Docker at all — they build the
+the tests do not need Docker at all; they build the
 app against an in-memory store.
 
 Next: [Troubleshooting](Troubleshooting)

@@ -1,7 +1,7 @@
 """The VulnMart data store: one SQLite database.
 
 Tables: users, products, orders, order_items, reviews.
-The store is deliberately plain — the labs are about the
+The store is deliberately plain, the labs are about the
 app code that talks to it, not about the database.
 
 Seed data lives in data/seed.json. Passwords in the seed

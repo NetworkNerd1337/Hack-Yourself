@@ -56,7 +56,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     store = Store(":memory:")
@@ -90,7 +90,7 @@ def main() -> int:
         f"got {resp.status_code} {resp.text[:120]}",
     )
     check(
-        "the pickle payload never ran — no marker file",
+        "the pickle payload never ran, no marker file",
         not marker.exists(),
         "marker file exists: the payload executed",
     )

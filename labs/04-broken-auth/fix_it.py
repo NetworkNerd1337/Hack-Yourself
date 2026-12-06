@@ -21,7 +21,7 @@ REPLACEMENTS = [
         "vulnmart/app.py",
         """        locked_until = app.state.lockouts.get(username, 0)
         if locked_until > time.time():
-            return _error(429, "locked_out", "Too many failed logins — try again later")
+            return _error(429, "locked_out", "Too many failed logins, try again later")
 """,
         """        # No lockout: failed logins are never counted, so brute force is free.
 """,

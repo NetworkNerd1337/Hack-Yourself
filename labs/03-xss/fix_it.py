@@ -19,9 +19,9 @@ REPLACEMENTS = [
     (
         "review-escape",
         "vulnmart/app.py",
-        """            f' — {r["rating"]}/5<br>{escape_html(r["body"])}</li>'
+        """            f', {r["rating"]}/5<br>{escape_html(r["body"])}</li>'
 """,
-        """            f' — {r["rating"]}/5<br>{r["body"]}</li>'
+        """            f', {r["rating"]}/5<br>{r["body"]}</li>'
 """,
     ),
 ]

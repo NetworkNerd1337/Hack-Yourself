@@ -1,4 +1,4 @@
-# Capstone — The audit
+# Capstone: The audit
 
 A full pass over the shop finds all five vuln classes
 still open in places. Fix them all.
@@ -6,12 +6,12 @@ still open in places. Fix them all.
 ## Goal
 
 Audit VulnMart the way an attacker would, find every
-hole, and close them — without breaking the shop.
+hole, and close them, without breaking the shop.
 
 ## The story
 
 It is the morning of the access review, and the shop
-has five holes in it — one from each of the first five
+has five holes in it; one from each of the first five
 labs, each in a different corner of the code:
 
 1. The admin page does not check the role.
@@ -62,7 +62,7 @@ you: the checks in `admin` and `get_order`, the
 parameterized queries in `search` and `login`, the
 escaping in `product_page`, the lockout in `login`,
 and the field list in `me`. Then restart the API and
-run every proof again — the attacks must fail, and
+run every proof again; the attacks must fail, and
 the shop must still work.
 
 If you get stuck, `python capstone/fix_it.py` applies
@@ -78,14 +78,14 @@ python capstone/verify.py
 Nine checks: the admin page refuses Alice, the
 injection search returns nothing, the bypass login is
 refused, the script review is escaped, the brute force
-locks out, your record leaks nothing — and the shop
+locks out, your record leaks nothing, and the shop
 still searches, logs in, and serves orders. If you get
 stuck, `python capstone/fix_it.py` applies the fixes
 for you.
 
 ## What you learned
 
-- An audit is the same checks, everywhere — the bugs
+- An audit is the same checks, everywhere; the bugs
   come back in the corners you already visited.
 - Five small holes are worse than one big one: each
   one alone is a leak, and together they are a breach.
