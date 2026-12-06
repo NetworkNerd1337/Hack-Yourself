@@ -1,0 +1,43 @@
+# Hack Yourself — one Docker Compose stack for the whole series.
+#
+# VulnMart, the deliberately vulnerable shop. One service:
+# the shop itself, on port 8000. Every port is published
+# on 127.0.0.1 only. Nothing in this stack is reachable
+# from the rest of the network — and that is the point.
+# The attacks in these labs are for this shop, on your
+# own laptop, only. Never point them at a real site.
+#
+# Demo credentials, everywhere in this file: the three
+# demo users are throwaway values for a lab on a laptop.
+# They protect nothing real. Lab 04 is about exactly
+# that distinction.
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+    container_name: vulnmart-web
+    hostname: web
+    command: ["python", "-m", "uvicorn", "vulnmart.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      VULNMART_DB: /data/vulnmart.db
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - vulnmart-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks:
+      - vulnmart
+
+volumes:
+  vulnmart-data:
+    name: vulnmart-data
+
+networks:
+  vulnmart:
+    name: vulnmart
