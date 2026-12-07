@@ -12,6 +12,11 @@ endpoint left on next to an unsafe deserializer.
 FastAPI and SQLite, Docker Compose, pure Python, runs
 on any laptop.
 
+VulnMart is this series' own practice app, written for
+these labs and nothing else. When you are done, [OWASP
+Juice Shop](https://owasp.org/www-project-juice-shop/) is a good place for further
+practice.
+
 **Lab only. Everything in this series runs against
 VulnMart on your own laptop, and nothing else.** The
 attacks are for this shop and nothing else. Never point

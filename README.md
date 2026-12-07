@@ -19,6 +19,12 @@ works (the check, the query, the escaping, the lockout,
 the field list, the flag) and you fix it, then prove it
 with a script.
 
+VulnMart is this series' own practice app, written for
+these labs and nothing else. Because it is small, you can
+patch the real code and prove the attack fails. When you
+are done, [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/)
+is a good place for further practice.
+
 **Lab only. Everything in this series runs against
 VulnMart on your own laptop, and nothing else.** The
 attacks are for this shop and nothing else. Never point
