@@ -16,7 +16,7 @@ this login are broken:
 
 1. **No lockout.** A wrong password costs nothing, so
    you can guess as fast as the shop answers. Five
-   wrong guesses, fifty, five thousand; the shop never
+   wrong guesses, fifty, five thousand. The shop never
    notices. That is a brute-force attack, and it works
    against every account with a guessable password.
 2. **Sessions never expire.** The session token the
@@ -148,7 +148,7 @@ for you.
 - A session token must expire. A token that never dies
   is a key that never stops working.
 - A password policy is the first line of defence, and
-  it belongs on the server; the browser will happily
+  it belongs on the server. The browser will happily
   send "123" if nothing stops it.
 
 ## A note on the demo passwords
@@ -162,5 +162,5 @@ Lab 02 needs a hash the SQL can compute. A real shop
 stores passwords with a salted slow hash (bcrypt,
 argon2, or PBKDF2) and never lets a demo password near
 a real account. The storage is the one weakness in this
-series that no lab fixes; the wiki's Going Deeper page
+series that no lab fixes. The wiki's Going Deeper page
 covers what proper storage looks like.

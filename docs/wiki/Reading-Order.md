@@ -24,7 +24,7 @@ run `python labs/reset-all.py` if you jumped around.
 After the capstone, read [The shop](The-Shop) and
 [The topology](The-Topology) for the full picture of
 what you broke, then [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/)
-for a bigger target; the Roadmap explains the
+for a bigger target. The Roadmap explains the
 handoff.
 
 If you only have time for one lab, do Lab 02: injection

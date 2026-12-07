@@ -11,7 +11,7 @@ hole, and close them, without breaking the shop.
 ## The story
 
 It is the morning of the access review, and the shop
-has five holes in it; one from each of the first five
+has five holes in it, one from each of the first five
 labs, each in a different corner of the code:
 
 1. The admin page does not check the role.
@@ -62,7 +62,7 @@ you: the checks in `admin` and `get_order`, the
 parameterized queries in `search` and `login`, the
 escaping in `product_page`, the lockout in `login`,
 and the field list in `me`. Then restart the API and
-run every proof again; the attacks must fail, and
+run every proof again. The attacks must fail, and
 the shop must still work.
 
 If you get stuck, `python capstone/fix_it.py` applies
@@ -85,7 +85,7 @@ for you.
 
 ## What you learned
 
-- An audit is the same checks, everywhere; the bugs
+- An audit is the same checks, everywhere. The bugs
   come back in the corners you already visited.
 - Five small holes are worse than one big one: each
   one alone is a leak, and together they are a breach.

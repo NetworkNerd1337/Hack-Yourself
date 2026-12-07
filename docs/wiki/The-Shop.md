@@ -40,7 +40,7 @@ Sessions live in memory on the app, in a dict keyed by
 a random token. The token travels in a cookie called
 `session`. A session lasts thirty minutes; five failed
 logins lock an account for five minutes. Restarting the
-shop wipes every session; that is fine for a lab, and
+shop wipes every session. That is fine for a lab, and
 it is also why the verify scripts use short timeouts.
 
 ## The demo data
@@ -55,7 +55,7 @@ labelled `tok_demo_*`. They protect nothing real.
 ## What the shop is not
 
 It is not a real shop. It has no payments, no shipping,
-no email, and no JavaScript framework; the pages are
+no email, and no JavaScript framework. The pages are
 plain HTML built in Python, so a learner can see
 exactly where the escaping happens (and where it
 doesn't). The database is SQLite in one file. The

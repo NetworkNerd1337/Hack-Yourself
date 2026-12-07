@@ -27,7 +27,7 @@ Two checks are missing:
    logged-in user, for any order.
 
 The first is missing authorization. The second is an
-**insecure direct object reference**; an IDOR: the
+**insecure direct object reference**. An IDOR: the
 order id in the URL is the only thing standing between
 you and someone else's order, and the shop never checks
 that the id is yours. IDORs are one of the most common
@@ -121,5 +121,5 @@ applies the fix for you.
 - An IDOR is an endpoint that trusts an id in the URL
   without checking it belongs to the caller.
 - The fix is a check on every endpoint that serves
-  something owned by someone; not just the ones that
+  something owned by someone, not just the ones that
   feel sensitive.

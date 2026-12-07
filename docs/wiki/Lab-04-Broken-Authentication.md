@@ -9,7 +9,7 @@ Three things about this login are broken:
 
 1. **No lockout.** A wrong password costs nothing, so
    you can guess as fast as the shop answers. Five
-   wrong guesses, fifty, five thousand; the shop never
+   wrong guesses, fifty, five thousand. The shop never
    notices. That is a brute-force attack.
 2. **Sessions never expire.** The session token works
    forever. Steal one and it still opens the account

@@ -17,7 +17,7 @@ attacked a web app before.
 - **Lab only, always.** Every payload in this repo is for
   VulnMart on the learner's own laptop. Never add a
   payload, a target, or an instruction aimed at a real
-  site. The defensive framing is not decoration; it is
+  site. The defensive framing is not decoration. It is
   the point.
 - **Demo credentials only.** Every credential in this repo
   is a throwaway demo value, labelled as such. Never

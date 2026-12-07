@@ -111,7 +111,7 @@ rows = store.query(
 
 The `?` is a placeholder. The database receives the
 query and the values separately, so the values can
-never change the meaning of the query; a quote in the
+never change the meaning of the query. A quote in the
 input is just a quote in a string. That is the whole
 fix, and it is the only fix that works: escaping,
 blocklists, and "sanitizing" the input all have holes.

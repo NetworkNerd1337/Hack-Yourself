@@ -12,7 +12,7 @@ shop treat it as text.
 
 A product page is HTML. The shop builds that page by
 gluing the product, the reviews, and the markup
-together into one string: and, like the SQL in Lab 02,
+together into one string, and, like the SQL in Lab 02,
 it cannot tell which part is the page and which part is
 your words.
 

@@ -28,7 +28,7 @@ a bug in the login or the search:
    from a visitor is running the visitor's code: a
    pickle payload is not data, it is a program, and the
    shop executes it. In a real shop this hole is usually
-   an outdated library with a published CVE; a
+   an outdated library with a published CVE. A
    component with a known vulnerability that nobody
    upgraded. Here the same shape is a hand-rolled unsafe
    deserializer, because the lesson is the same either

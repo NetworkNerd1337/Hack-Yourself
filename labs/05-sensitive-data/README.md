@@ -120,7 +120,7 @@ along with a forged request. There is deliberately no
 Secure flag here: the lab runs on plain HTTP, and a
 Secure cookie is never sent back over HTTP, so the shop
 would stop working in a browser. On a real deployment
-behind HTTPS, add `secure=True`; that is the flag that
+behind HTTPS, add `secure=True`. That is the flag that
 keeps the cookie off the wire in plaintext.
 
 The rule: **return only what the caller needs, and

@@ -12,10 +12,10 @@ Some Python helps.
 
 **How long does a lab take?**
 About 30 to 45 minutes each. The capstone takes a bit
-longer, it is five bugs at once.
+longer; it is five bugs at once.
 
 **Is this legal?**
-Attacking VulnMart on your own laptop is legal; it is
+Attacking VulnMart on your own laptop is legal. It is
 your shop, your data, your machine. Attacking a real
 site without permission is not. The labs say so in
 every README, and Lab 00 states the ground rules up

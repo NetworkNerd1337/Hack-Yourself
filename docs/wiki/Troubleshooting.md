@@ -49,7 +49,7 @@ docker compose up -d
 
 The verify scripts build their own in-memory store,
 so they never touch your live database. If one fails,
-read the `[FAIL]` line; it names the check and what
+read the `[FAIL]` line. It names the check and what
 it got. Run the lab's `fix_it.py` and try again.
 
 ## I broke the shop code and cannot fix it

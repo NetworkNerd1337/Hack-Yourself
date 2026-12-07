@@ -32,7 +32,7 @@ python labs/06-misconfiguration/break_it.py
 The debug flag is flipped on, and the cart handler
 unpickles the cookie. Prove it: open `/debug` with no
 login at all, then send a pickle cart cookie that
-creates a marker file; the shop runs your code.
+creates a marker file. The shop runs your code.
 
 ## Fix it
 
